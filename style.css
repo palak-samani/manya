@@ -1,63 +1,82 @@
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url("heart-bg.jpg");
+    background-color: #f8df83;
+    background-image:
+        radial-gradient(circle, #fff2bd 3px, transparent 4px),
+        radial-gradient(circle, #e9b84d 3px, transparent 4px);
+    background-size: 65px 65px, 95px 95px;
+    background-position: 0 0, 30px 40px;
     font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden;
 }
 
-/* Envelope Screen */
+/* Envelope homepage */
+
 #envelope-container {
     text-align: center;
-    cursor:pointer;
+    cursor: pointer;
+    position: relative;
 }
 
-@keyframes pulse {
-    0% {
-        transform:scale(1);
-    }
-    50% {
-        transform: scale(1.1);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-#envelope{
+#envelope {
     width: 200px;
     animation: pulse 1.5s infinite;
     cursor: pointer;
+    filter: sepia(0.15);
 }
 
-#letter-container{
+#envelope-container p {
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 48px;
+    color: #a33c52;
+    margin: 0;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Main window */
+
+#letter-container {
     display: none;
-    position:fixed;
+    position: fixed;
     inset: 0;
     justify-content: center;
     align-items: center;
+    padding: 12px;
 }
 
-.letter-window{
+.letter-window {
     width: 90vw;
     max-width: 800px;
-    aspect-ratio: 3/2;
-    padding: 20px 20px 0 20px;
+    min-height: 500px;
+    aspect-ratio: 3 / 2;
+    padding: 160px 65px 35px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    background-image: url("window.png");
+    background-image:
+        linear-gradient(rgba(255, 224, 113, 0.17), rgba(255, 224, 113, 0.17)),
+        url("window.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    border-radius: 12px;
-    gap: 1px;
-    padding-top: 180px;
-
+    gap: 10px;
     transform: scale(1.2);
     opacity: 0;
     transition: transform 0.6s ease, opacity 0.6s ease;
@@ -69,71 +88,131 @@ body {
 }
 
 h1 {
-    font-size: 30px;
-    margin:0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(19px, 3vw, 30px);
+    color: #762b40;
+    margin: 0 0 15px;
 }
 
-p {
-    font-size: 40px;
-}
+/* Painting comparison */
 
-/* Cat */
-
-.cat {
-    width: 250px;
-    margin: 10px 0;
-    transition: width 0.4s ease;
-}
-
-.letter-window.final .cat {
-    width: 180px;
-}
-
-/* buttons */
-.buttons {
+.paintings {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    align-items: center;
+    gap: clamp(15px, 4vw, 40px);
+    width: 100%;
+    position: relative;
+    min-height: 230px;
+}
+
+.painting-card {
+    width: 34%;
+    max-width: 190px;
+    height: 220px;
+    background: #fff9e9;
+    border: 7px solid #fff9e9;
+    box-shadow: 3px 5px 0 #b77d50;
     position: relative;
 }
 
-.no-wrapper{
-    position:relative;
-}
-
-.btn {
-    width: 120px;
-    cursor: pointer;
+.painting-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
     user-select: none;
+    -webkit-user-drag: none;
 }
 
-.yes-btn,
-.no-btn {
-width: 120px;
-height: auto;
-display: inline-block;
-}
-
-.yes-btn {
-    position: relative;
-    z-index: 2;
-    transform-origin: center center;
-    transition: transform 0.3s ease;
-}
-
-.no-btn {
-    z-index: 1;
-    position: relative;
-    transition: transform 0.15s ease;
+#hers-card {
+    position: absolute;
+    left: 12%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    touch-action: none;
     cursor: default;
 }
 
-.final-text{
-    font-size: 22px;
-    line-height: 1.4;
-    text-align: center;
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: rgba(255,240,240,0.5);
-    border-radius: 12px;
+#mine-card {
+    position: relative;
+    margin-left: 30%;
+    z-index: 2;
+    cursor: pointer;
+}
+
+/* Correct answer */
+
+#correct-text {
+    color: #8c2945;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+/* Letter envelope */
+
+#letter-envelope {
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+#final-envelope {
+    width: 150px;
+    max-width: 45vw;
+}
+
+/* Birthday letter */
+
+#birthday-letter {
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #fff9e9;
+    border: 2px solid #c49a55;
+    padding: 18px 22px;
+    color: #54313b;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(13px, 1.7vw, 17px);
+    line-height: 1.55;
+    text-align: left;
+}
+
+#birthday-letter p {
+    margin: 0 0 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .letter-window {
+        width: 96vw;
+        min-height: 480px;
+        padding: 125px 28px 25px;
+        background-size: 100% 100%;
+    }
+
+    .paintings {
+        min-height: 190px;
+    }
+
+    .painting-card {
+        width: 38%;
+        height: 175px;
+        border-width: 5px;
+    }
+
+    #hers-card {
+        left: 4%;
+    }
+
+    #mine-card {
+        margin-left: 30%;
+    }
+
+    #birthday-letter {
+        max-height: 240px;
+        padding: 12px;
+    }
 }
