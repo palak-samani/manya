@@ -5,12 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Birthday Manya!</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="./script.js?v=3" defer></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./script.js?v=4" defer></script>
 </head>
-
 <body>
+
   <div class="flower f1"></div>
   <div class="flower f2"></div>
   <div class="flower f3"></div>
@@ -21,29 +20,61 @@
   <div class="flower f8"></div>
 
   <main>
-    <section id="game">
+    <!-- STAGE 1: BIRTHDAY CAKE -->
+    <section id="cake-screen" class="screen">
+      <h1>happy birthday manyaaaa!</h1>
+
+      <div class="cake-scene">
+        <div class="candles">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-stick"></div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="wick"></div>
+            <div class="candle-stick"></div>
+          </div>
+        </div>
+
+        <div class="cake">
+          <div class="cake-top"></div>
+          <div class="icing"></div>
+          <div class="cake-body"></div>
+          <div class="cake-bottom"></div>
+        </div>
+
+        <div class="cake-plate"></div>
+      </div>
+
+      <p class="instruction">
+        move the cursor across the fire to blow the candles
+      </p>
+    </section>
+
+    <!-- STAGE 2: PAINTINGS -->
+    <section id="game" class="screen" style="display:none">
       <h1>admit which one is the better painting</h1>
 
       <div id="paintings">
-        <img
-          src="./hers.jpg"
-          id="hers-card"
-          alt="Manya's painting"
-          draggable="false"
-        >
+        <img src="./hers.jpg" id="hers-card"
+             alt="Manya's painting" draggable="false">
 
-        <img
-          src="./mine.jpg"
-          id="mine-card"
-          alt="My painting"
-          draggable="false"
-        >
+        <img src="./mine.jpg" id="mine-card"
+             alt="My painting" draggable="false">
       </div>
 
       <p id="compliment">wow so smart you are</p>
     </section>
 
-    <section id="letter">
+    <!-- STAGE 3: LETTER -->
+    <section id="letter" class="screen" style="display:none">
       <div class="letter-paper">
         <p>Hello happy birthdayyyy</p>
 
