@@ -13,30 +13,197 @@ body {
   overflow-x: hidden;
   background: #fff0a6;
   color: #49351f;
-  font-family: "Pixelify Sans", monospace;
-  position: relative;
+  font-family: "Courier New", monospace;
 }
 
 main {
+  min-height: 100vh;
   position: relative;
   z-index: 2;
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 50px 20px;
+  padding: 35px 15px;
 }
 
-#game {
+.screen {
   width: min(900px, 95vw);
   text-align: center;
 }
 
 h1 {
-  font-size: clamp(25px, 4vw, 42px);
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  font-size: clamp(24px, 4vw, 40px);
   line-height: 1.3;
   margin: 0 0 35px;
 }
+
+/* PIXEL CAKE */
+
+.cake-scene {
+  position: relative;
+  width: 360px;
+  height: 310px;
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.cake {
+  position: absolute;
+  width: 260px;
+  height: 150px;
+  left: 50%;
+  bottom: 38px;
+  transform: translateX(-50%);
+}
+
+.cake-body {
+  position: absolute;
+  left: 0;
+  top: 45px;
+  width: 260px;
+  height: 100px;
+  background: #d97865;
+  border: 8px solid #70452f;
+  box-shadow:
+    inset 0 -12px #b95c51,
+    inset 0 12px #e9947b;
+}
+
+.cake-top {
+  position: absolute;
+  z-index: 2;
+  top: 25px;
+  left: 0;
+  width: 260px;
+  height: 42px;
+  background: #fff0dc;
+  border: 8px solid #70452f;
+  box-shadow: inset 0 -8px #f3c6a8;
+}
+
+.icing {
+  position: absolute;
+  z-index: 3;
+  top: 55px;
+  left: 15px;
+  width: 25px;
+  height: 28px;
+  background: #fff0dc;
+  box-shadow:
+    45px 0 #fff0dc,
+    90px 0 #fff0dc,
+    135px 0 #fff0dc,
+    180px 0 #fff0dc,
+    0 12px #fff0dc,
+    90px 12px #fff0dc,
+    180px 12px #fff0dc;
+}
+
+.cake-bottom {
+  position: absolute;
+  z-index: 4;
+  bottom: -5px;
+  left: 12px;
+  width: 236px;
+  height: 12px;
+  background: #70452f;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 310px;
+  height: 18px;
+  background: #9d7ab2;
+  border: 5px solid #70452f;
+}
+
+.candles {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 187px;
+  display: flex;
+  align-items: flex-end;
+  gap: 48px;
+}
+
+.candle {
+  position: relative;
+  width: 18px;
+  height: 80px;
+}
+
+.candle-stick {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  height: 65px;
+  background: repeating-linear-gradient(
+    135deg,
+    #f5a6a6 0 8px,
+    #fff0dc 8px 16px
+  );
+  border: 3px solid #70452f;
+}
+
+.wick {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  left: 7px;
+  height: 10px;
+  width: 4px;
+  background: #49351f;
+}
+
+.flame {
+  position: absolute;
+  z-index: 3;
+  left: 2px;
+  top: -17px;
+  width: 14px;
+  height: 23px;
+  background: #ff8c28;
+  border: 3px solid #b95325;
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 15px #ffb52e;
+  animation: flicker 0.5s infinite alternate;
+  cursor: crosshair;
+}
+
+.flame::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  left: 2px;
+  top: 5px;
+  background: #fff5a4;
+}
+
+.flame.blown {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-5deg) scale(0.95); }
+  to { transform: rotate(5deg) scale(1.08); }
+}
+
+.instruction {
+  font-size: clamp(12px, 2vw, 15px);
+  margin-top: 0;
+  color: #775b3e;
+}
+
+/* PAINTINGS */
 
 #paintings {
   position: relative;
@@ -87,8 +254,9 @@ h1 {
   animation: pop 0.4s ease;
 }
 
+/* LETTER */
+
 #letter {
-  display: none;
   width: min(760px, 92vw);
   margin: auto;
   animation: pop 0.7s ease;
@@ -126,7 +294,7 @@ h1 {
   }
 }
 
-/* Large pixel flowers */
+/* BIG PIXEL FLOWERS */
 
 .flower {
   position: fixed;
@@ -135,7 +303,6 @@ h1 {
   background: #f5b94e;
   z-index: 1;
   pointer-events: none;
-  image-rendering: pixelated;
   box-shadow:
     0 -18px #ed8b8b,
     0 -36px #ed8b8b,
@@ -159,12 +326,10 @@ h1 {
 .f8 { bottom: 4%; left: 48%; transform: scale(1.5); }
 
 @media (max-width: 600px) {
-  main {
-    padding: 35px 12px;
-  }
-
-  h1 {
-    margin-bottom: 20px;
+  .cake-scene {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -35px;
   }
 
   #paintings {
@@ -177,15 +342,6 @@ h1 {
     height: 230px;
   }
 
-  #hers-card {
-    left: 0;
-  }
-
-  #mine-card {
-    right: 0;
-  }
-
-  .flower {
-    transform: scale(1.5);
-  }
+  #hers-card { left: 0; }
+  #mine-card { right: 0; }
 }
