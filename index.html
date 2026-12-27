@@ -1,46 +1,56 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Valentine Letter</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Hey manyavar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+</head>
+<body>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Document</title>
-  </head>
-  <body>
-    <!-- Envelope Screen -->
-    <div id="envelope-container">
-      <img src="envelope.png" alt="Envelope" id="envelope" />
-      <p>♡ Letter for You ♡</p>
-    </div>
+  <div id="envelope-container">
+    <img src="envelope.png" alt="Envelope" id="envelope" />
+    <p>♡</p>
+  </div>
 
-    <!-- Letter Screen -->
-    <div id="letter-container">
-      <div class="letter-window">
-        <h1 id="letter-title">Will you be my Valentine?</h1>
+  <div id="letter-container">
+    <div class="letter-window">
 
-        <img src="cat_heart.gif" class="cat" id="letter-cat" />
+      <h1 id="letter-title">admit which one is the better painting</h1>
 
-        <div class="buttons" id="letter-buttons">
-          <img src="yes.png" class="btn yes-btn" alt="Yes" />
-
-          <div class="no-wrapper">
-            <img src="no.png" class="btn no-btn" alt="No" />
-          </div>
+      <div class="paintings" id="paintings">
+        <div class="painting-card" id="hers-card">
+          <img src="hers.jpg" alt="Her painting" id="hers-img" draggable="false" />
         </div>
 
-        <p id="final-text" class="final-text" style="display: none">
-          <strong>Valentine Date:</strong> Meow Restaurant at 7pm. Dress fancy!
-        </p>
+        <div class="painting-card" id="mine-card">
+          <img src="mine.jpg" alt="My painting" draggable="false" />
+        </div>
       </div>
+
+      <h1 id="correct-text" style="display:none">yes correct</h1>
+
+      <div id="letter-envelope" style="display:none">
+        <img src="envelope.png" alt="Letter" id="final-envelope" />
+      </div>
+
+      <div id="birthday-letter" style="display:none">
+        <p>Hello happy birthdayyyy</p>
+        <p>You mean so so so much to me and I genuinely cannot imagine how different Emory would have been without you here to mog my absolute banger art and dancing skills, watch Koffee with Karan in bed, sharpen my pencil and be the short to our medium and tall</p>
+        <p>Ik its only been 4 months but i really hope we become family in these 4 years</p>
+        <p>You better not go back to cali every now and then and leave me alone here</p>
+        <p>Come back i miss seeing your stupid face everyday</p>
+        <p>Heres to more office hours at the dct, sitting by the bonfire, bed rotting and watching you odissi dance to fred again</p>
+        <p>- your boyfie</p>
+      </div>
+
     </div>
-    <script src="script.js"></script>
-  </body>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
