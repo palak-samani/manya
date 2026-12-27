@@ -1,72 +1,70 @@
-// Elements
-const envelope = document.getElementById("envelope-container");
-const letter = document.getElementById("letter-container");
-const noBtn = document.querySelector(".no-btn");
-const yesBtn = document.querySelector(".btn[alt='Yes']");
 
-const title = document.getElementById("letter-title");
-const catImg = document.getElementById("letter-cat");
-const buttons = document.getElementById("letter-buttons");
-const finalText = document.getElementById("final-text");
+const envelopeContainer = document.getElementById("envelope-container");
+const letterContainer = document.getElementById("letter-container");
+const letterWindow = document.querySelector(".letter-window");
 
-// Click Envelope
+const hersCard = document.getElementById("hers-card");
+const mineCard = document.getElementById("mine-card");
+const correctText = document.getElementById("correct-text");
 
-envelope.addEventListener("click", () => {
-    envelope.style.display = "none";
-    letter.style.display = "flex";
+const letterEnvelope = document.getElementById("letter-envelope");
+const birthdayLetter = document.getElementById("birthday-letter");
 
-    setTimeout( () => {
-        document.querySelector(".letter-window").classList.add("open");
-    },50);
+// Open the original envelope and window
+envelopeContainer.addEventListener("click", () => {
+    envelopeContainer.style.display = "none";
+    letterContainer.style.display = "flex";
+
+    setTimeout(() => {
+        letterWindow.classList.add("open");
+    }, 100);
 });
 
-// Logic to move the NO btn
+// Her painting must escape before it can be selected
+let lastDodge = 0;
 
-noBtn.addEventListener("mouseover", () => {
-    const min = 200;
-    const max = 200;
+function dodgePainting(event) {
+    event.preventDefault();
+    event.stopPropagation();
 
-    const distance = Math.random() * (max - min) + min;
-    const angle = Math.random() * Math.PI * 2;
+    const now = Date.now();
+    if (now - lastDodge < 100) return;
+    lastDodge = now;
 
-    const moveX = Math.cos(angle) * distance;
-    const moveY = Math.sin(angle) * distance;
+    const stage = document.getElementById("paintings");
+    const stageRect = stage.getBoundingClientRect();
 
-    noBtn.style.transition = "transform 0.3s ease";
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    const maxX = stageRect.width - hersCard.offsetWidth;
+    const maxY = stageRect.height - hersCard.offsetHeight;
+
+    const x = Math.random() * Math.max(0, maxX);
+    const y = Math.random() * Math.max(0, maxY);
+
+    hersCard.style.left = `${x}px`;
+    hersCard.style.top = `${y}px`;
+    hersCard.style.transform = `rotate(${Math.random() * 14 - 7}deg)`;
+}
+
+hersCard.addEventListener("pointerenter", dodgePainting);
+hersCard.addEventListener("pointerdown", dodgePainting);
+hersCard.addEventListener("touchstart", dodgePainting, { passive: false });
+hersCard.addEventListener("click", dodgePainting);
+
+// Your painting is the correct answer
+mineCard.addEventListener("click", () => {
+    document.getElementById("letter-title").style.display = "none";
+    document.getElementById("paintings").style.display = "none";
+
+    correctText.style.display = "block";
+
+    setTimeout(() => {
+        correctText.style.display = "none";
+        letterEnvelope.style.display = "block";
+    }, 1200);
 });
 
-// Logic to make YES btn to grow
-
-// let yesScale = 1;
-
-// yesBtn.style.position = "relative"
-// yesBtn.style.transformOrigin = "center center";
-// yesBtn.style.transition = "transform 0.3s ease";
-
-// noBtn.addEventListener("click", () => {
-//     yesScale += 2;
-
-//     if (yesBtn.style.position !== "fixed") {
-//         yesBtn.style.position = "fixed";
-//         yesBtn.style.top = "50%";
-//         yesBtn.style.left = "50%";
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }else{
-//         yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
-//     }
-// });
-
-// YES is clicked
-
-yesBtn.addEventListener("click", () => {
-    title.textContent = "Yippeeee!";
-
-    catImg.src = "cat_dance.gif";
-
-    document.querySelector(".letter-window").classList.add("final");
-
-    buttons.style.display = "none";
-
-    finalText.style.display = "block";
+// Click the envelope to reveal the letter
+letterEnvelope.addEventListener("click", () => {
+    letterEnvelope.style.display = "none";
+    birthdayLetter.style.display = "block";
 });
